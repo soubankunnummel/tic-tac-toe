@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   THEME 1: ZEN INK (Default) — Warm Japanese washi paper & vermilion stamp
+   ========================================================================== */
+:root,
+[data-theme="zen"] {
+  --bg: #f6f3ec;
+  --surface: #fffdf9;
+  --surface-2: #ede7db;
+  --ink: #1a1917;
+  --ink-muted: #6e695f;
+  --border: #dcd4c6;
+  --accent-x: #d94126;
+  --accent-o: #254b7c;
+  --accent-win: #b8860b;
+  --radius-card: 1.25rem;
+  --radius-cell: 0.9rem;
+  --shadow-card: 0 12px 32px -12px rgba(26, 25, 23, 0.1);
+  --shadow-cell: 0 2px 6px rgba(26, 25, 23, 0.05);
+  --bg-pattern: radial-gradient(rgba(26, 25, 23, 0.045) 1px, transparent 1px);
+  --bg-pattern-size: 22px 22px;
+  --glow-x: none;
+  --glow-o: none;
+  --glow-win: none;
+}
+
+/* ==========================================================================
+   THEME 2: SYNTHWAVE NEON — Deep obsidian grid & luminous cyber accents
+   ========================================================================== */
+[data-theme="neon"] {
+  --bg: #090912;
+  --surface: #121226;
+  --surface-2: #1a1a36;
+  --ink: #f4f4ff;
+  --ink-muted: #9494c2;
+  --border: rgba(139, 92, 246, 0.32);
+  --accent-x: #ff2e93;
+  --accent-o: #00f0ff;
+  --accent-win: #ffe600;
+  --radius-card: 1rem;
+  --radius-cell: 0.75rem;
+  --shadow-card: 0 0 40px -10px rgba(255, 46, 147, 0.22), 0 0 24px -8px rgba(0, 240, 255, 0.18);
+  --shadow-cell: inset 0 0 14px rgba(139, 92, 246, 0.12);
+  --bg-pattern: linear-gradient(rgba(139, 92, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.08) 1px, transparent 1px);
+  --bg-pattern-size: 36px 36px;
+  --glow-x: drop-shadow(0 0 8px rgba(255, 46, 147, 0.8));
+  --glow-o: drop-shadow(0 0 8px rgba(0, 240, 255, 0.8));
+  --glow-win: drop-shadow(0 0 10px rgba(255, 230, 0, 0.85));
+}
+
+/* ==========================================================================
+   THEME 3: MATCHA CERAMIC — Porcelain stoneware, sage green & terracotta
+   ========================================================================== */
+[data-theme="matcha"] {
+  --bg: #eef2ea;
+  --surface: #fbfcf9;
+  --surface-2: #e1e8db;
+  --ink: #223026;
+  --ink-muted: #5c7061;
+  --border: #ccd7c5;
+  --accent-x: #3f6a4a;
+  --accent-o: #c86d51;
+  --accent-win: #a87b32;
+  --radius-card: 1.75rem;
+  --radius-cell: 1.25rem;
+  --shadow-card: 0 16px 36px -14px rgba(34, 48, 38, 0.12);
+  --shadow-cell: inset 0 -3px 0 rgba(34, 48, 38, 0.06), 0 4px 10px -4px rgba(34, 48, 38, 0.08);
+  --bg-pattern: radial-gradient(circle at 20% 15%, rgba(63, 106, 74, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(200, 109, 81, 0.08), transparent 45%);
+  --bg-pattern-size: 100% 100%;
+  --glow-x: none;
+  --glow-o: none;
+  --glow-win: none;
+}
+
+/* ==========================================================================
+   THEME 4: MIDNIGHT GLASS — Frosted aurora glassmorphism
+   ========================================================================== */
+[data-theme="glass"] {
+  --bg: #0b1120;
+  --surface: rgba(23, 33, 56, 0.72);
+  --surface-2: rgba(36, 51, 84, 0.65);
+  --ink: #f8fafc;
+  --ink-muted: #94a3b8;
+  --border: rgba(148, 163, 184, 0.22);
+  --accent-x: #f59e0b;
+  --accent-o: #a78bfa;
+  --accent-win: #34d399;
+  --radius-card: 1.5rem;
+  --radius-cell: 1rem;
+  --shadow-card: 0 20px 50px -15px rgba(0, 0, 0, 0.55);
+  --shadow-cell: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --bg-pattern: radial-gradient(ellipse 60% 50% at 15% 10%, rgba(167, 139, 250, 0.18), transparent),
+    radial-gradient(ellipse 55% 45% at 85% 85%, rgba(245, 158, 11, 0.14), transparent);
+  --bg-pattern-size: 100% 100%;
+  --glow-x: drop-shadow(0 0 6px rgba(245, 158, 11, 0.5));
+  --glow-o: drop-shadow(0 0 6px rgba(167, 139, 250, 0.55));
+  --glow-win: drop-shadow(0 0 8px rgba(52, 211, 153, 0.7));
+}
+
+body {
+  background-color: var(--bg);
+  background-image: var(--bg-pattern);
+  background-size: var(--bg-pattern-size);
+  color: var(--ink);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+.theme-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.theme-cell {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-cell);
+  box-shadow: var(--shadow-cell);
+  transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-cell:hover:not(:disabled) {
+  background-color: var(--surface-2);
+  transform: translateY(-2px);
+}
+
+.theme-cell:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Animated SVG strokes for X, O, and winning strike line */
+@keyframes drawStroke {
+  from {
+    stroke-dashoffset: 160;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes drawWinLine {
+  from {
+    stroke-dashoffset: 180;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  85% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.96);
+  }
+}
+
+.animate-draw-x-1 {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: drawStroke 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-draw-x-2 {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: drawStroke 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+.animate-draw-o {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: drawStroke 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-win-line {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: drawWinLine 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+}
+
+.animate-reaction {
+  animation: floatUp 2.8s ease forwards;
+}
+
+.svg-glow-x {
+  filter: var(--glow-x);
+}
+
+.svg-glow-o {
+  filter: var(--glow-o);
+}
+
+.svg-glow-win {
+  filter: var(--glow-win);
+}
